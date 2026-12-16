@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation  } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import {
   MapPin,
   CalendarDays,
@@ -16,7 +16,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import "./PlanTrip.css";
 
-const API = "http://localhost:5000/api";
+
 
 function PlanTrip() {
   const navigate = useNavigate();
@@ -46,10 +46,9 @@ useEffect(() => {
       setError("");
 
       // First request: get the first page and total page count
-      const firstResponse = await axios.get(
-        `${API}/destinations?page=1&limit=100`
-      );
-
+      const firstResponse = await api.get("/destinations", {
+  params: { page: 1, limit: 100 },
+});
       const firstPageDestinations =
         firstResponse.data.destinations || [];
 
@@ -60,7 +59,9 @@ useEffect(() => {
 
       for (let page = 2; page <= totalPages; page++) {
         remainingRequests.push(
-          axios.get(`${API}/destinations?page=${page}&limit=100`)
+         api.get("/destinations", {
+  params: { page, limit: 100 },
+})
         );
       }
 
@@ -142,24 +143,15 @@ if (selected) {
     try {
       setSaving(true);
 
-      await axios.post(
-        `${API}/trips`,
-        {
-          destinationId: formData.destinationId,
-          startDate: formData.startDate,
-          endDate: formData.endDate,
-          travelers: Number(formData.travelers),
-          budget: Number(formData.budget || 0),
-           status: formData.status,
-          notes: formData.notes,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
+      await api.post("/trips", {
+  destinationId: formData.destinationId,
+  startDate: formData.startDate,
+  endDate: formData.endDate,
+  travelers: Number(formData.travelers),
+  budget: Number(formData.budget || 0),
+  status: formData.status,
+  notes: formData.notes,
+});
       navigate("/my-trips", {
         state: { message: "Your trip has been created successfully!" },
       });

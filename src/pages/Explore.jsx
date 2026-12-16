@@ -1,11 +1,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import { Search, ArrowRight, MapPin } from "lucide-react";
 import "./Explore.css";
 
-const API = "http://localhost:5000/api";
 const LIMIT = 8;
 
 const regions = [
@@ -40,16 +39,13 @@ function Explore() {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(
-          `${API}/destinations`,
-          {
-            params: {
-              page: 1,
-              limit: 50,
-            },
-            signal: controller.signal,
-          }
-        );
+        const response = await api.get("/destinations", {
+          params: {
+            page: 1,
+            limit: 50,
+          },
+          signal: controller.signal,
+        });
 
         const data = response.data;
 
@@ -60,7 +56,6 @@ function Explore() {
           : [];
 
         setAllDestinations(destinationList);
-
       } catch (err) {
         if (err.name !== "CanceledError") {
           console.error("Destination API error:", err);
@@ -129,15 +124,14 @@ function Explore() {
   }, [filteredDestinations, currentPage]);
 
   // FEATURED DESTINATION
-
-const featuredDestination =
-  paginatedDestinations.length > 0
-    ? (
-        paginatedDestinations.find(
-          (destination) => destination.featured
-        ) || paginatedDestinations[0]
-      )
-    : null;
+  const featuredDestination =
+    paginatedDestinations.length > 0
+      ? (
+          paginatedDestinations.find(
+            (destination) => destination.featured
+          ) || paginatedDestinations[0]
+        )
+      : null;
 
   // REMAINING DESTINATIONS
   const displayedDestinations = paginatedDestinations.filter(
@@ -219,7 +213,6 @@ const featuredDestination =
 
       {/* PAGE HEADER */}
       <section className="explore-header">
-
         <p className="explore-label">
           YOUR NEXT ADVENTURE
         </p>
@@ -252,7 +245,6 @@ const featuredDestination =
             SEARCH
           </button>
         </form>
-
       </section>
 
       {/* MAIN CONTENT */}
@@ -260,7 +252,6 @@ const featuredDestination =
 
         {/* FILTER HEADING */}
         <div className="filter-heading">
-
           <div>
             <p className="explore-label">
               FIND YOUR PLACE
@@ -272,12 +263,10 @@ const featuredDestination =
           <p className="destination-count">
             {totalDestinations} destinations
           </p>
-
         </div>
 
         {/* REGION FILTERS */}
         <div className="region-filters">
-
           {regions.map((region) => (
             <button
               key={region}
@@ -290,7 +279,6 @@ const featuredDestination =
               {region}
             </button>
           ))}
-
         </div>
 
         {/* LOADING */}
@@ -309,11 +297,9 @@ const featuredDestination =
 
         {!loading && !error && (
           <>
-
             {/* FEATURED DESTINATION */}
             {featuredDestination && (
               <section className="featured-destination">
-
                 <img
                   src={
                     featuredDestination.image ||
@@ -325,14 +311,9 @@ const featuredDestination =
                 <div className="featured-overlay"></div>
 
                 <div className="featured-info">
+                  <span>FEATURED DESTINATION</span>
 
-                  <span>
-                    FEATURED DESTINATION
-                  </span>
-
-                  <h2>
-                    {featuredDestination.name}
-                  </h2>
+                  <h2>{featuredDestination.name}</h2>
 
                   <p>
                     <MapPin size={16} />
@@ -346,21 +327,18 @@ const featuredDestination =
                   </p>
 
                   <Link
-  to={`/destinations/${featuredDestination.slug}`}
-  className="featured-button"
->
+                    to={`/destinations/${featuredDestination.slug}`}
+                    className="featured-button"
+                  >
                     EXPLORE DESTINATION
                     <ArrowRight size={17} />
                   </Link>
-
                 </div>
-
               </section>
             )}
 
             {/* DISCOVER MORE HEADING */}
             <div className="discover-more-heading">
-
               <div>
                 <h2>Discover more</h2>
 
@@ -374,19 +352,16 @@ const featuredDestination =
                 SHOWING {startItem}–{endItem} OF{" "}
                 {totalDestinations} PLACES
               </span>
-
             </div>
 
             {/* DESTINATION GRID */}
             <div className="destination-grid">
-
               {displayedDestinations.map((destination) => (
                 <Link
-  to={`/destinations/${destination.slug}`}
-  className="explore-card"
-  key={destination._id}
->
-
+                  to={`/destinations/${destination.slug}`}
+                  className="explore-card"
+                  key={destination._id}
+                >
                   <img
                     src={
                       destination.image ||
@@ -404,10 +379,7 @@ const featuredDestination =
                   </span>
 
                   <div className="explore-card-info">
-
-                    <h3>
-                      {destination.name}
-                    </h3>
+                    <h3>{destination.name}</h3>
 
                     <p className="card-location">
                       <MapPin size={13} />
@@ -430,12 +402,9 @@ const featuredDestination =
                       EXPLORE PLACE
                       <ArrowRight size={14} />
                     </span>
-
                   </div>
-
                 </Link>
               ))}
-
             </div>
 
             {/* NO DESTINATIONS */}
@@ -448,7 +417,6 @@ const featuredDestination =
             {/* PAGINATION FOOTER */}
             {totalDestinations > 0 && (
               <div className="pagination-footer">
-
                 <p className="page-status">
                   Page <strong>{currentPage}</strong> of{" "}
                   <strong>{totalPages}</strong>
@@ -458,7 +426,6 @@ const featuredDestination =
                   className="pagination"
                   aria-label="Destination pages"
                 >
-
                   <button
                     type="button"
                     className="pagination-previous"
@@ -509,17 +476,12 @@ const featuredDestination =
                   >
                     NEXT <span>›</span>
                   </button>
-
                 </nav>
-
               </div>
             )}
-
           </>
         )}
-
       </section>
-
     </div>
   );
 }

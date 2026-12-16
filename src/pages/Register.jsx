@@ -1,11 +1,10 @@
-
 import { useState } from "react";
 import { Link, useNavigate,useLocation  } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import { User, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import "./Auth.css";
 
-const API = "http://localhost:5000/api";
+
 
 function Register() {
   const location = useLocation();
@@ -50,7 +49,7 @@ function Register() {
     try {
       setLoading(true);
 
-      const response = await axios.post(`${API}/auth/register`, {
+    const response = await api.post("/auth/register", {
         name: formData.name.trim(),
         email: formData.email.trim(),
         password: formData.password,
@@ -251,15 +250,15 @@ function Register() {
 
             </form>
 
-            <p className="auth-switch">
-              Already have an account?{" "}
-             <Link
-  to="/login"
-  state={{ from: location.state?.from || null }}
->
-  Login
-</Link>
-            </p>
+           <p className="auth-switch">
+  Already have an account?{" "}
+  <Link
+    to="/login"
+    state={{ from: location.state?.from || null }}
+  >
+    Login
+  </Link>
+</p>
 
           </div>
         </div>

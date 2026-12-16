@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import { Mail, ArrowLeft, Send } from "lucide-react";
 import "./Auth.css";
 
@@ -18,8 +18,8 @@ const ForgotPassword = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/forgot-password",
+      const response = await api.post(
+        "/auth/forgot-password",
         { email: email.trim() }
       );
 
@@ -39,14 +39,15 @@ const ForgotPassword = () => {
       <div className="auth-container">
         <div className="auth-left">
           <span className="auth-logo">PackGo.</span>
+
           <div className="auth-left-content">
-            
             <h1>Forgot Your Password?</h1>
             <p>
               Don't worry! It happens. Enter your registered email address
               and we'll help you get back to your journey.
             </p>
           </div>
+
           <div className="auth-left-footer">
             Explore more. Travel better.
           </div>
@@ -63,6 +64,7 @@ const ForgotPassword = () => {
               <div className="auth-icon">
                 <Mail size={25} />
               </div>
+
               <h2>Reset Password</h2>
               <br />
               <p>Enter your email to receive a password reset link.</p>
@@ -77,10 +79,14 @@ const ForgotPassword = () => {
             )}
 
             <form onSubmit={handleSubmit}>
-              <div className="auth-input-group"><br />
-                <label>Email Address</label><br />
+              <div className="auth-input-group">
+                <br />
+                <label>Email Address</label>
+                <br />
+
                 <div className="auth-input-wrapper">
                   <Mail size={18} />
+
                   <input
                     type="email"
                     placeholder="Enter your registered email"

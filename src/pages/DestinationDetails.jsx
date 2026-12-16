@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 
 import { useAuth } from "../context/AuthContext";
 
@@ -18,8 +18,6 @@ import {
 
 import "./DestinationDetails.css";
 
-const API = "http://localhost:5000/api";
-
 function DestinationDetails() {
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -29,33 +27,30 @@ function DestinationDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
- const handlePlanTrip = () => {
-  navigate(
-    user ? "/plan-trip" : "/register",
-    {
-      state: {
-        from: {
-          pathname: "/plan-trip",
-          state: {
-            destination,
+  const handlePlanTrip = () => {
+    navigate(
+      user ? "/plan-trip" : "/register",
+      {
+        state: {
+          from: {
+            pathname: "/plan-trip",
+            state: {
+              destination,
+            },
           },
+          destination,
         },
-        destination,
-      },
-    }
-  );
-};
+      }
+    );
+  };
 
-  
   useEffect(() => {
     const fetchDestination = async () => {
       try {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(
-          `${API}/destinations/${slug}`
-        );
+        const response = await api.get(`/destinations/${slug}`);
 
         setDestination(
           response.data.destination || response.data
@@ -192,16 +187,15 @@ function DestinationDetails() {
                 .join(", ")}
             </p>
           )}
-         
 
-<button
-  type="button"
-  className="details-hero-plan-button"
-  onClick={handlePlanTrip}
->
-  PLAN THIS TRIP
-  <ArrowRight size={19} />
-</button>
+          <button
+            type="button"
+            className="details-hero-plan-button"
+            onClick={handlePlanTrip}
+          >
+            PLAN THIS TRIP
+            <ArrowRight size={19} />
+          </button>
         </div>
       </section>
 
@@ -311,32 +305,32 @@ function DestinationDetails() {
           </section>
         )}
 
-    {/* Bottom CTA */}
-<section className="details-cta">
-  <div>
-    <span>YOUR NEXT ADVENTURE STARTS HERE</span>
-    <h2>Ready to explore {destination.name}?</h2>
-    <p>
-      Start planning your journey and make your next
-      travel experience unforgettable.
-    </p>
-  </div>
+        {/* Bottom CTA */}
+        <section className="details-cta">
+          <div>
+            <span>YOUR NEXT ADVENTURE STARTS HERE</span>
+            <h2>Ready to explore {destination.name}?</h2>
+            <p>
+              Start planning your journey and make your next
+              travel experience unforgettable.
+            </p>
+          </div>
 
-  <div className="details-cta-actions">
-    <button
-      type="button"
-      onClick={handlePlanTrip}
-      className="details-cta-button"
-    >
-      Plan a Trip
-      <ArrowRight size={18} />
-    </button>
+          <div className="details-cta-actions">
+            <button
+              type="button"
+              onClick={handlePlanTrip}
+              className="details-cta-button"
+            >
+              Plan a Trip
+              <ArrowRight size={18} />
+            </button>
 
-    <Link to="/explore" className="details-explore-link">
-      Explore More
-    </Link>
-  </div>
-</section>
+            <Link to="/explore" className="details-explore-link">
+              Explore More
+            </Link>
+          </div>
+        </section>
 
         {/* Back Link */}
         <div className="details-bottom-link">

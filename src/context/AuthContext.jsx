@@ -1,8 +1,6 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
-import axios from "axios";
-
-const API = "http://localhost:5000/api";
+import api from "../services/api";
 
 const AuthContext = createContext(null);
 
@@ -21,11 +19,7 @@ export const AuthProvider = ({ children }) => {
       }
 
       try {
-        const response = await axios.get(`${API}/auth/me`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
+        const response = await api.get("/auth/me");
 
         setUser(response.data.user);
       } catch (error) {
@@ -46,7 +40,7 @@ export const AuthProvider = ({ children }) => {
   }, [token]);
 
   const login = async (email, password) => {
-    const response = await axios.post(`${API}/auth/login`, {
+    const response = await api.post("/auth/login", {
       email,
       password,
     });

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import {
   MapPin,
   CalendarDays,
@@ -16,7 +16,6 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import "./PlanTrip.css";
 
-const API = "http://localhost:5000/api";
 
 function EditTrip() {
   const navigate = useNavigate();
@@ -43,27 +42,27 @@ function EditTrip() {
         setLoading(true);
         setError("");
 
-        const [tripResponse, destinationResponse] = await Promise.all([
-          axios.get(`${API}/trips/${id}`, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }),
-          axios.get(`${API}/destinations?page=1&limit=100`),
-        ]);
+       const [tripResponse, destinationResponse] = await Promise.all([
+  api.get(`/trips/${id}`),
+  api.get("/destinations", {
+    params: { page: 1, limit: 100 },
+  }),
+]);
 
         const trip = tripResponse.data.trip;
         const destinationList =
           destinationResponse.data.destinations || [];
 
         const totalPages = destinationResponse.data.totalPages || 1;
-        const remainingRequests = [];
+const remainingRequests = [];
 
-        for (let page = 2; page <= totalPages; page++) {
-          remainingRequests.push(
-            axios.get(`${API}/destinations?page=${page}&limit=100`)
-          );
-        }
+for (let page = 2; page <= totalPages; page++) {
+  remainingRequests.push(
+    api.get("/destinations", {
+      params: { page, limit: 100 },
+    })
+  );
+}
 
         const remainingResponses = await Promise.all(remainingRequests);
 
@@ -134,22 +133,15 @@ function EditTrip() {
     try {
       setSaving(true);
 
-      await axios.put(
-        `${API}/trips/${id}`,
-        {
-          destinationId: formData.destinationId,
-          startDate: formData.startDate,
-          endDate: formData.endDate,
-          travelers: Number(formData.travelers),
-          budget: Number(formData.budget || 0),
-          notes: formData.notes,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      await api.put(`/trips/${id}`, {
+  destinationId: formData.destinationId,
+  startDate: formData.startDate,
+  endDate: formData.endDate,
+  travelers: Number(formData.travelers),
+  budget: Number(formData.budget || 0),
+  notes: formData.notes,
+});
+       
 
       navigate("/my-trips", {
         state: {

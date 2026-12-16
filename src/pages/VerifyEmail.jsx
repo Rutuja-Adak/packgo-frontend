@@ -1,11 +1,11 @@
 
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import { MailCheck, CheckCircle, XCircle, LoaderCircle } from "lucide-react";
 import "./Auth.css";
 
-const API = "http://localhost:5000/api";
+
 
 function VerifyEmail() {
   const [searchParams] = useSearchParams();
@@ -26,8 +26,8 @@ function VerifyEmail() {
       }
 
       try {
-        const response = await axios.get(
-          `${API}/auth/verify-email`,
+       const response = await api.get(
+  "/auth/verify-email",
           {
             params: { token },
           }

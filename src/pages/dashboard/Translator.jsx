@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import {
   Languages,
@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import "./Translator.css";
 
-const API = "http://localhost:5000/api";
+
 
 const Translator = () => {
   const { token } = useAuth();
@@ -28,12 +28,7 @@ const Translator = () => {
   useEffect(() => {
     const fetchLanguages = async () => {
       try {
-        const response = await axios.get(`${API}/translator/languages`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
+       const response = await api.get("/translator/languages");
         setLanguages(response.data.languages || []);
       } catch (err) {
         setError("Unable to load languages. Please refresh the page.");
@@ -67,20 +62,11 @@ const Translator = () => {
       setError("");
       setTranslatedText("");
 
-      const response = await axios.post(
-        `${API}/translator/translate`,
-        {
-          text: inputText,
-          sourceLanguage,
-          targetLanguage,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
+     const response = await api.post("/translator/translate", {
+  text: inputText,
+  sourceLanguage,
+  targetLanguage,
+});
       setTranslatedText(response.data.translatedText || "");
     } catch (err) {
       setError(

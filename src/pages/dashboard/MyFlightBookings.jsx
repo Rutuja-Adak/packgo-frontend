@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../services/api";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
@@ -26,14 +26,7 @@ const MyFlightBookings = () => {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(
-        "http://localhost:5000/api/flight-bookings/my-bookings",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await api.get("/flight-bookings/my-bookings");
 
       setBookings(response.data.bookings || []);
     } catch (err) {
@@ -62,15 +55,7 @@ const MyFlightBookings = () => {
     try {
       setCancellingId(bookingId);
 
-      await axios.put(
-        `http://localhost:5000/api/flight-bookings/${bookingId}/cancel`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+    await api.put(`/flight-bookings/${bookingId}/cancel`, {});
 
       await fetchBookings();
     } catch (err) {

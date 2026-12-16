@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import {
   ArrowLeft,
   Plus,
@@ -14,7 +14,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import "./TripExpenses.css";
 
-const API = "http://localhost:5000/api";
+
 
 const categories = [
   "Flights",
@@ -56,20 +56,16 @@ const TripExpenses = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  const headers = {
-    Authorization: `Bearer ${token}`,
-  };
-
+ 
   const fetchData = async () => {
     try {
       setLoading(true);
       setError("");
 
-      const [tripResponse, expenseResponse] = await Promise.all([
-        axios.get(`${API}/trips/${tripId}`, { headers }),
-        axios.get(`${API}/expenses/trip/${tripId}`, { headers }),
-      ]);
-
+     const [tripResponse, expenseResponse] = await Promise.all([
+  api.get(`/trips/${tripId}`),
+  api.get(`/expenses/trip/${tripId}`),
+]);
       setTrip(tripResponse.data.trip);
       setExpenses(expenseResponse.data.expenses || []);
 
@@ -115,19 +111,11 @@ const TripExpenses = () => {
         amount: Number(form.amount),
       };
 
-      if (editingId) {
-        await axios.put(
-          `${API}/expenses/${editingId}`,
-          payload,
-          { headers }
-        );
-      } else {
-        await axios.post(
-          `${API}/expenses`,
-          payload,
-          { headers }
-        );
-      }
+    if (editingId) {
+  await api.put(`/expenses/${editingId}`, payload);
+} else {
+  await api.post("/expenses", payload);
+}
 
       setForm(initialForm);
       setEditingId(null);
@@ -169,10 +157,7 @@ const TripExpenses = () => {
     try {
       setError("");
 
-      await axios.delete(`${API}/expenses/${expenseId}`, {
-        headers,
-      });
-
+     await api.delete(`/expenses/${expenseId}`);
       await fetchData();
     } catch (err) {
       setError(

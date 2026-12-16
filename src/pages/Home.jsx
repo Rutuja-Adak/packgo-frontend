@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../services/api";
 import "./Home.css";
 
 const destinationSlugs = [
@@ -73,9 +73,9 @@ useEffect(() => {
 useEffect(() => {
   const fetchHomeDestinations = async () => {
     try {
-      const response = await axios.get(
-        "http://localhost:5000/api/destinations?page=1&limit=50"
-      );
+     const response = await api.get("/destinations", {
+  params: { page: 1, limit: 50 },
+});
 
       const allDestinations = response.data.destinations || [];
 

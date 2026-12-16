@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import axios from "axios";
+import api from "../services/api";
 import { Lock, Eye, EyeOff, ArrowLeft } from "lucide-react";
 import "./Auth.css";
 
@@ -42,8 +42,8 @@ const ResetPassword = () => {
     setLoading(true);
 
     try {
-      const response = await axios.post(
-        "http://localhost:5000/api/auth/reset-password",
+      const response = await api.post(
+        "/auth/reset-password",
         { token, password }
       );
 
@@ -67,14 +67,15 @@ const ResetPassword = () => {
       <div className="auth-container">
         <div className="auth-left">
           <span className="auth-logo">PackGo.</span>
+
           <div className="auth-left-content">
-          
             <h1>Create a New Password</h1>
             <p>
               Choose a strong password to keep your PackGo account secure
               and continue planning your next adventure.
             </p>
           </div>
+
           <div className="auth-left-footer">
             Explore more. Travel better.
           </div>
@@ -91,6 +92,7 @@ const ResetPassword = () => {
               <div className="auth-icon">
                 <Lock size={25} />
               </div>
+
               <h2>Reset Password</h2>
               <p>Enter and confirm your new password below.</p>
             </div>
@@ -101,8 +103,10 @@ const ResetPassword = () => {
             <form onSubmit={handleSubmit}>
               <div className="auth-input-group">
                 <label>New Password</label>
+
                 <div className="auth-input-wrapper">
                   <Lock size={18} />
+
                   <input
                     type={showPassword ? "text" : "password"}
                     placeholder="Enter new password"
@@ -111,6 +115,7 @@ const ResetPassword = () => {
                     minLength={8}
                     required
                   />
+
                   <button
                     type="button"
                     className="password-toggle"
@@ -123,8 +128,10 @@ const ResetPassword = () => {
 
               <div className="auth-input-group">
                 <label>Confirm New Password</label>
+
                 <div className="auth-input-wrapper">
                   <Lock size={18} />
+
                   <input
                     type={showConfirmPassword ? "text" : "password"}
                     placeholder="Confirm new password"
@@ -133,6 +140,7 @@ const ResetPassword = () => {
                     minLength={8}
                     required
                   />
+
                   <button
                     type="button"
                     className="password-toggle"

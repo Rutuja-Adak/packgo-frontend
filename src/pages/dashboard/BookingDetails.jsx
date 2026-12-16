@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import jsPDF from "jspdf";
-import axios from "axios";
+import api from "../../services/api";
 import {
   ArrowLeft,
   CalendarDays,
@@ -36,15 +36,7 @@ const BookingDetails = () => {
   useEffect(() => {
     const fetchBooking = async () => {
       try {
-        const response = await axios.get(
-          "http://localhost:5000/api/bookings/my-bookings",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
+        const response = await api.get("/bookings/my-bookings");
         const foundBooking = response.data.bookings?.find(
           (item) => item._id === id
         );

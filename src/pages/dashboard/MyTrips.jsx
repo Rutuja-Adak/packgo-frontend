@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import {
   MapPin,
   CalendarDays,
@@ -18,7 +18,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import "./MyTrips.css";
 
-const API = "http://localhost:5000/api";
+
 
 const filters = [
   { label: "All", value: "all" },
@@ -79,11 +79,7 @@ function MyTrips() {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(`${API}/trips`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const response = await api.get("/trips");
 
       setTrips(response.data.trips || []);
     } catch (err) {
@@ -111,11 +107,7 @@ function MyTrips() {
       setDeletingId(tripId);
       setError("");
 
-      await axios.delete(`${API}/trips/${tripId}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+     await api.delete(`/trips/${tripId}`);
 
       setTrips((previousTrips) =>
         previousTrips.filter((trip) => trip._id !== tripId)

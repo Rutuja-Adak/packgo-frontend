@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import {
   Plane,
   ArrowRight,
@@ -32,18 +32,15 @@ const FlightResults = () => {
         setLoading(true);
         setError("");
 
-        const response = await axios.get(
-          "http://localhost:5000/api/flights",
-          {
-            params: {
-              source,
-              destination,
-              departureDate,
-              sort,
-              ...(stops !== "all" && { stops }),
-            },
-          }
-        );
+      const response = await api.get("/flights", {
+  params: {
+    source,
+    destination,
+    departureDate,
+    sort,
+    ...(stops !== "all" && { stops }),
+  },
+});
 
         setFlights(response.data.flights || []);
       } catch (err) {

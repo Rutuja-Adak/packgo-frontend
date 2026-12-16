@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import api from "../../services/api";
 import {
   MapPin,
   Plane,
@@ -14,8 +15,6 @@ import {
   CalendarDays,
 } from "lucide-react";
 import "./Dashboard.css";
-
-const API = "http://localhost:5000/api";
 
 function Dashboard() {
   const { user, token } = useAuth();
@@ -36,32 +35,16 @@ function Dashboard() {
       try {
         setStatsLoading(true);
 
-        const headers = {
-          Authorization: `Bearer ${token}`,
-        };
-
         const [tripsResponse, hotelsResponse, flightsResponse] =
           await Promise.all([
-            fetch(`${API}/trips`, { headers }),
-            fetch(`${API}/bookings/my-bookings`, { headers }),
-            fetch(`${API}/flight-bookings/my-bookings`, { headers }),
+            api.get("/trips"),
+            api.get("/bookings/my-bookings"),
+            api.get("/flight-bookings/my-bookings"),
           ]);
 
-        if (
-          !tripsResponse.ok ||
-          !hotelsResponse.ok ||
-          !flightsResponse.ok
-        ) {
-          throw new Error("Unable to fetch dashboard information.");
-        }
-
-        const tripsData = await tripsResponse.json();
-        const hotelsData = await hotelsResponse.json();
-        const flightsData = await flightsResponse.json();
-
-        const myTrips = tripsData.trips || [];
-        const myHotelBookings = hotelsData.bookings || [];
-        const myFlightBookings = flightsData.bookings || [];
+        const myTrips = tripsResponse.data.trips || [];
+        const myHotelBookings = hotelsResponse.data.bookings || [];
+        const myFlightBookings = flightsResponse.data.bookings || [];
 
         setTrips(myTrips);
         setHotelBookings(myHotelBookings);
@@ -69,18 +52,15 @@ function Dashboard() {
 
         const expenseResponses = await Promise.all(
           myTrips.map((trip) =>
-            fetch(`${API}/expenses/trip/${trip._id}`, { headers })
+            api.get(`/expenses/trip/${trip._id}`)
           )
         );
 
-        let expenseTotal = 0;
-
-        for (const response of expenseResponses) {
-          if (response.ok) {
-            const expenseData = await response.json();
-            expenseTotal += Number(expenseData.totalSpent || 0);
-          }
-        }
+        const expenseTotal = expenseResponses.reduce(
+          (total, response) =>
+            total + Number(response.data.totalSpent || 0),
+          0
+        );
 
         setTotalExpenses(expenseTotal);
       } catch (error) {

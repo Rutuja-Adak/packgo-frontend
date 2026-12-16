@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../services/api";
 import { Link } from "react-router-dom";
 import {
   Search,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import "./Hotels.css";
 
-const API = "http://localhost:5000/api";
+
 
 const hotelImages = [
   "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85",
@@ -43,7 +43,9 @@ const Hotels = () => {
 
   const fetchDestinations = async () => {
     try {
-      const response = await axios.get(`${API}/destinations?limit=100`);
+     const response = await api.get("/destinations", {
+  params: { limit: 100 },
+});
       const data = response.data;
 
       setDestinations(
@@ -74,7 +76,7 @@ const Hotels = () => {
         params.search = searchText.trim();
       }
 
-      const response = await axios.get(`${API}/hotels`, { params });
+      const response = await api.get("/hotels", { params });
       setHotels(response.data.hotels || []);
     } catch (err) {
       console.error("Hotel search error:", err);

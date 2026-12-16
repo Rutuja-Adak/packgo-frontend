@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../services/api";
 import { Link } from "react-router-dom";
 import {
   CalendarDays,
@@ -37,14 +37,7 @@ const MyBookings = () => {
       setLoading(true);
       setError("");
 
-      const response = await axios.get(
-        "http://localhost:5000/api/bookings/my-bookings",
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await api.get("/bookings/my-bookings");
 
       setBookings(response.data.bookings || []);
     } catch (err) {
@@ -70,15 +63,7 @@ const MyBookings = () => {
     if (!confirmed) return;
 
     try {
-      await axios.put(
-        `http://localhost:5000/api/bookings/${bookingId}/cancel`,
-        {},
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+     await api.put(`/bookings/${bookingId}/cancel`, {});
 
       setSuccess("Booking cancelled successfully!");
 await fetchBookings();

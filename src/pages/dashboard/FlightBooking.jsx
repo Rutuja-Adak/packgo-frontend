@@ -1,8 +1,8 @@
 
 import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
-import { useAuth } from "../../context/AuthContext";
+import api from "../../services/api";
+
 import {
   Plane,
   ArrowLeft,
@@ -80,30 +80,20 @@ const FlightBooking = () => {
 
     try {
       setLoading(true);
-
-      const response = await axios.post(
-        "http://localhost:5000/api/flight-bookings",
-        {
-          flightId: String(flight._id),
-          airline: flight.airline,
-          flightNumber: flight.flightNumber,
-          source: flight.source,
-          destination: flight.destination,
-          departureTime: flight.departureTime,
-          arrivalTime: flight.arrivalTime,
-          passengers,
-          passengerName: formData.passengerName,
-          passengerEmail: formData.passengerEmail,
-          passengerPhone: formData.passengerPhone,
-          pricePerPerson: flight.price,
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
-
+const response = await api.post("/flight-bookings", {
+  flightId: String(flight._id),
+  airline: flight.airline,
+  flightNumber: flight.flightNumber,
+  source: flight.source,
+  destination: flight.destination,
+  departureTime: flight.departureTime,
+  arrivalTime: flight.arrivalTime,
+  passengers,
+  passengerName: formData.passengerName,
+  passengerEmail: formData.passengerEmail,
+  passengerPhone: formData.passengerPhone,
+  pricePerPerson: flight.price,
+});
       navigate("/flight-booking-confirmation", {
         state: {
           booking: response.data.booking,

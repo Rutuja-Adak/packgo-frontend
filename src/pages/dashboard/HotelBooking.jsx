@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import {
   CalendarDays,
   Users,
@@ -10,7 +10,7 @@ import {
   MapPin,
   IndianRupee,
 } from "lucide-react";
-import { useAuth } from "../../context/AuthContext";
+
 import "./HotelBooking.css";
 
 const fallbackImage =
@@ -28,7 +28,7 @@ const getToday = () => {
 const HotelBooking = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { token } = useAuth();
+
 
   const [hotel, setHotel] = useState(null);
   const [hotelLoading, setHotelLoading] = useState(true);
@@ -46,9 +46,7 @@ const HotelBooking = () => {
   useEffect(() => {
     const fetchHotel = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:5000/api/hotels/${id}`
-        );
+        const response = await api.get(`/hotels/${id}`);
 
         setHotel(response.data.hotel);
       } catch (err) {
@@ -110,21 +108,13 @@ const HotelBooking = () => {
     try {
       setLoading(true);
 
-      const response = await axios.post(
-        "http://localhost:5000/api/bookings",
-        {
-          hotelId: id,
-          checkIn: formData.checkIn,
-          checkOut: formData.checkOut,
-          guests: Number(formData.guests),
-          rooms: Number(formData.rooms),
-        },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+   const response = await api.post("/bookings", {
+  hotelId: id,
+  checkIn: formData.checkIn,
+  checkOut: formData.checkOut,
+  guests: Number(formData.guests),
+  rooms: Number(formData.rooms),
+});
 
       if (response.data.success) {
   navigate("/booking-confirmation", {

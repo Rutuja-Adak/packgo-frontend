@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+import api from "../../services/api";
 import {
   MapPin,
   Star,
@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import "./HotelDetails.css";
 
-const API = "http://localhost:5000/api";
+
 
 const fallbackImage =
   "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=85";
@@ -45,7 +45,7 @@ const HotelDetails = () => {
     const fetchHotel = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(`${API}/hotels/${id}`);
+        const response = await api.get(`/hotels/${id}`);
         setHotel(response.data.hotel);
       } catch (err) {
         setError(

@@ -1,0 +1,259 @@
+
+.hotel-booking-page {
+  min-height: 85vh;
+  padding: 55px 20px;
+  background: #f7f8f4;
+}
+
+.hotel-booking-container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.booking-back-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #254b3b;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 22px;
+}
+
+.hotel-booking-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.06);
+}
+
+.booking-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.booking-heading span {
+  color: #36815d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.booking-heading h1 {
+  color: #20392e;
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.booking-heading p {
+  color: #777;
+  font-size: 15px;
+}
+
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.booking-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-form-group label {
+  color: #34483d;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.booking-input-wrapper {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid #e0e5df;
+  border-radius: 9px;
+  color: #57806a;
+  background: #fff;
+}
+
+.booking-input-wrapper:focus-within {
+  border-color: #36815d;
+}
+
+.booking-input-wrapper input,
+.booking-input-wrapper select {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #34483d;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.confirm-booking-button {
+  width: 100%;
+  height: 52px;
+  margin-top: 32px;
+  border: none;
+  border-radius: 9px;
+  background: #285b43;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.confirm-booking-button:hover {
+  background: #1d4532;
+}
+
+.confirm-booking-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.booking-error {
+  padding: 12px 15px;
+  margin-bottom: 22px;
+  background: #fff0ef;
+  color: #c0392b;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.booking-note {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  margin-top: 17px;
+}
+
+@media (max-width: 600px) {
+  .hotel-booking-page {
+    padding: 30px 15px;
+  }
+
+  .hotel-booking-card {
+    padding: 25px 18px;
+  }
+
+  .booking-heading h1 {
+    font-size: 27px;
+  }
+
+  .booking-form-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* BOOKING SUMMARY */
+
+.booking-summary {
+  margin-top: 35px;
+  padding: 25px;
+  background: #f7f9f6;
+  border: 1px solid #e7ece6;
+  border-radius: 12px;
+}
+
+.booking-summary h2 {
+  color: #20392e;
+  font-size: 20px;
+  margin: 0 0 22px;
+}
+
+.booking-summary-hotel {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #e2e9e1;
+}
+
+.booking-summary-hotel img {
+  width: 115px;
+  height: 85px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.booking-summary-hotel h3 {
+  color: #20392e;
+  font-size: 17px;
+  margin: 0 0 9px;
+}
+
+.booking-summary-hotel p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #777;
+  font-size: 13px;
+  margin: 0;
+}
+
+.booking-summary-hotel p svg {
+  color: #36815d;
+}
+
+.booking-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  color: #69766d;
+  font-size: 14px;
+}
+
+.booking-summary-row strong {
+  color: #34483d;
+  font-weight: 600;
+}
+
+.booking-total-row {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #dce5dc;
+  color: #20392e;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.booking-total-row strong {
+  display: flex;
+  align-items: center;
+  color: #285b43;
+  font-size: 21px;
+}
+
+@media (max-width: 500px) {
+  .booking-summary {
+    padding: 18px;
+  }
+
+  .booking-summary-hotel img {
+    width: 90px;
+    height: 75px;
+  }
+
+  .booking-summary-hotel h3 {
+    font-size: 15px;
+  }
+
+  .booking-summary-row {
+    font-size: 13px;
+  }
+}

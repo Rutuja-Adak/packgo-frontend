@@ -1,0 +1,395 @@
+
+.flight-results-page {
+  min-height: 100vh;
+  background: #f7f9f6;
+  padding-bottom: 70px;
+}
+
+/* Header */
+.flight-results-header {
+  background: #20392e;
+  padding: 55px 7%;
+}
+
+.flight-results-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #b9dfc6;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.flight-results-header h1 {
+  color: #fff;
+  font-size: 34px;
+  margin: 13px 0 8px;
+}
+
+.flight-results-header p {
+  color: #d5e1d8;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Main Container */
+.flight-results-container {
+  max-width: 1200px;
+  margin: 35px auto;
+  padding: 0 25px;
+}
+
+/* Route Summary */
+.flight-route-summary {
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(30, 55, 38, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  flex-wrap: wrap;
+}
+
+.flight-route-city span,
+.flight-route-extra span {
+  display: block;
+  color: #89948c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.flight-route-city h2 {
+  color: #20392e;
+  font-size: 23px;
+  margin: 0;
+}
+
+.flight-route-summary > svg {
+  color: #36815d;
+}
+
+.flight-route-extra strong {
+  color: #34483d;
+  font-size: 14px;
+}
+
+/* Toolbar */
+.flight-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 35px 0 22px;
+  flex-wrap: wrap;
+}
+
+.flight-results-toolbar h2 {
+  color: #20392e;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.flight-results-toolbar p {
+  color: #849087;
+  font-size: 13px;
+  margin: 0;
+}
+
+.flight-filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.flight-filter-controls label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #536258;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flight-filter-controls label svg {
+  color: #36815d;
+}
+
+.flight-filter-controls select {
+  padding: 10px 12px;
+  border: 1px solid #dce5dd;
+  border-radius: 7px;
+  background: #fff;
+  color: #34483d;
+  outline: none;
+  font-size: 12px;
+}
+
+/* Flight Cards */
+.flight-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.flight-result-card {
+  background: #fff;
+  border: 1px solid #e8eee9;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  transition: box-shadow 0.2s ease;
+}
+
+.flight-result-card:hover {
+  box-shadow: 0 8px 25px rgba(30, 55, 38, 0.08);
+}
+
+.flight-airline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 155px;
+}
+
+.flight-airline-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  background: #edf5ef;
+  color: #285b43;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flight-airline h3 {
+  color: #20392e;
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.flight-airline span {
+  color: #89948c;
+  font-size: 12px;
+}
+
+.flight-timing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  flex: 1;
+}
+
+.flight-timing > div:not(.flight-duration) h3 {
+  color: #20392e;
+  font-size: 19px;
+  margin: 0 0 6px;
+}
+
+.flight-timing > div:not(.flight-duration) span {
+  color: #849087;
+  font-size: 12px;
+}
+
+.flight-duration {
+  min-width: 105px;
+  text-align: center;
+}
+
+.flight-duration > span {
+  color: #536258;
+  font-size: 12px;
+}
+
+.flight-duration-line {
+  width: 100%;
+  height: 1px;
+  background: #cbd8ce;
+  margin: 9px 0;
+  position: relative;
+}
+
+.flight-duration-line span {
+  width: 7px;
+  height: 7px;
+  background: #36815d;
+  border-radius: 50%;
+  position: absolute;
+  top: -3px;
+  left: 50%;
+}
+
+.flight-duration small {
+  color: #849087;
+  font-size: 11px;
+}
+
+.flight-price {
+  min-width: 145px;
+  text-align: right;
+}
+
+.flight-price > span {
+  color: #89948c;
+  font-size: 11px;
+}
+
+.flight-price h2 {
+  color: #285b43;
+  font-size: 23px;
+  margin: 5px 0 2px;
+}
+
+.flight-price small {
+  display: block;
+  color: #89948c;
+  font-size: 11px;
+}
+
+.flight-price a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 10px 15px;
+  background: #285b43;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.flight-price a:hover {
+  background: #1d4532;
+}
+
+/* Messages */
+.flight-results-message {
+  background: #fff;
+  border-radius: 12px;
+  padding: 55px 20px;
+  text-align: center;
+  color: #536258;
+}
+
+.flight-results-message h3 {
+  color: #20392e;
+  margin: 15px 0 8px;
+}
+
+.flight-results-message p {
+  color: #89948c;
+  font-size: 14px;
+}
+
+.flight-results-message a {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 11px 20px;
+  background: #285b43;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 7px;
+}
+
+.flight-results-error {
+  color: #bd4141;
+}
+
+.flight-back-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+  color: #285b43;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .flight-result-card {
+    flex-wrap: wrap;
+  }
+
+  .flight-timing {
+    order: 2;
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+
+  .flight-price {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 550px) {
+  .flight-results-header {
+    padding: 40px 22px;
+  }
+
+  .flight-results-header h1 {
+    font-size: 27px;
+  }
+
+  .flight-results-container {
+    padding: 0 15px;
+  }
+
+  .flight-route-summary {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .flight-route-city h2 {
+    font-size: 19px;
+  }
+
+  .flight-results-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .flight-filter-controls {
+    width: 100%;
+  }
+
+  .flight-filter-controls select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .flight-result-card {
+    padding: 19px;
+    gap: 20px;
+  }
+
+  .flight-timing {
+    gap: 17px;
+    justify-content: space-between;
+  }
+
+  .flight-duration {
+    min-width: 75px;
+  }
+
+  .flight-price {
+    width: 100%;
+    text-align: left;
+    margin: 0;
+    border-top: 1px solid #edf0ed;
+    padding-top: 15px;
+  }
+}

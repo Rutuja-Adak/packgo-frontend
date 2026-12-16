@@ -1,0 +1,214 @@
+
+.confirmation-page {
+  min-height: 80vh;
+  padding: 55px 20px;
+  background: #f5f8f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.confirmation-card {
+  width: 100%;
+  max-width: 650px;
+  padding: 38px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.07);
+  text-align: center;
+}
+
+.confirmation-success-icon {
+  color: #268653;
+  margin-bottom: 15px;
+}
+
+.confirmation-card h1 {
+  color: #20392e;
+  font-size: 30px;
+  margin: 0 0 10px;
+}
+
+.confirmation-subtitle {
+  color: #78847c;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.confirmation-hotel {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  background: #f7f9f6;
+  border-radius: 12px;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.confirmation-hotel img {
+  width: 115px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.confirmation-hotel h2 {
+  color: #20392e;
+  font-size: 18px;
+  margin: 0 0 9px;
+}
+
+.confirmation-hotel p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #78847c;
+  font-size: 13px;
+  margin: 0;
+}
+
+.confirmation-details {
+  padding: 22px;
+  border: 1px solid #e6ece6;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.confirmation-details h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #20392e;
+  font-size: 18px;
+  margin: 0 0 18px;
+}
+
+.confirmation-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #edf0ed;
+  color: #78847c;
+  font-size: 14px;
+}
+
+.confirmation-detail-row span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.confirmation-detail-row strong {
+  color: #34483d;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-total {
+  margin-top: 8px;
+  border-bottom: none;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.confirmation-total strong {
+  display: flex;
+  align-items: center;
+  color: #268653;
+  font-size: 21px;
+}
+
+.confirmation-status {
+  margin-top: 10px;
+  padding: 12px;
+  background: #fff8e9;
+  border-radius: 8px;
+  color: #80652b;
+  font-size: 14px;
+}
+
+.confirmation-status strong {
+  text-transform: capitalize;
+}
+
+.confirmation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.confirmation-button,
+.confirmation-secondary-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.confirmation-button {
+  background: #285b43;
+  color: #fff;
+}
+
+.confirmation-button:hover {
+  background: #1d4532;
+}
+
+.confirmation-secondary-button {
+  background: #edf3ee;
+  color: #285b43;
+}
+
+.confirmation-secondary-button:hover {
+  background: #e1ebe3;
+}
+
+.confirmation-note {
+  color: #929b94;
+  font-size: 12px;
+  margin: 20px 0 0;
+}
+
+@media (max-width: 550px) {
+  .confirmation-card {
+    padding: 23px 17px;
+  }
+
+  .confirmation-card h1 {
+    font-size: 25px;
+  }
+
+  .confirmation-hotel {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .confirmation-hotel img {
+    width: 90px;
+    height: 75px;
+  }
+
+  .confirmation-hotel h2 {
+    font-size: 15px;
+  }
+
+  .confirmation-details {
+    padding: 15px;
+  }
+
+  .confirmation-detail-row {
+    font-size: 12px;
+  }
+}

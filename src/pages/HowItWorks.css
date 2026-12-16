@@ -1,0 +1,607 @@
+
+/* =========================================
+   HOW IT WORKS PAGE
+========================================= */
+
+.how-page {
+  width: 100%;
+  overflow: hidden;
+  background: #faf8f4;
+  color: #263b31;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.how-hero {
+  min-height: 650px;
+  padding: 150px 9% 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(12, 35, 27, 0.88) 0%,
+      rgba(12, 35, 27, 0.65) 50%,
+      rgba(12, 35, 27, 0.25) 100%
+    ),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b")
+    center / cover no-repeat;
+}
+
+
+.how-hero-content {
+  max-width: 650px;
+  z-index: 1;
+}
+
+.how-eyebrow,
+.how-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+ color: #e7bd88;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.how-hero h1 {
+  margin: 25px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: #ffffff;}
+
+.how-hero h1 span {
+  color: #e7bd88;
+  font-style: italic;
+}
+
+.how-hero-content > p {
+  max-width: 530px;
+  margin-bottom: 32px;
+  color: #eeeeea;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.how-hero-actions{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.how-primary-btn,
+.how-secondary-btn {
+  min-height: 51px;
+  padding: 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.how-primary-btn {
+  background: #205541;
+  color: #fff;
+}
+
+.how-primary-btn:hover {
+  background: #153d2e;
+  transform: translateY(-3px);
+}
+
+.how-secondary-btn {
+    background: #205541;
+  color: #fff;
+}
+
+.how-secondary-btn:hover {
+  background: #153d2e;
+  transform: translateY(-3px);
+}
+
+/* Hero Decoration */
+
+.how-hero-decoration {
+  width: 340px;
+  height: 340px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 50%;
+   background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+
+
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.how-intro {
+  max-width: 750px;
+  margin: auto;
+  padding: 105px 25px 65px;
+  text-align: center;
+}
+
+.how-intro h2,
+.how-tools-heading h2 {
+  margin: 17px 0;
+  color: #203d30;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 45px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.how-intro p,
+.how-tools-heading p {
+  color: #788279;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   FOUR STEPS
+========================================= */
+
+.how-steps {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px 30px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 75px;
+}
+
+.how-step-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 85px;
+}
+
+.how-step-card.reverse .how-step-visual {
+  order: 2;
+}
+
+.how-step-card.reverse .how-step-content {
+  order: 1;
+}
+
+/* Step Visual */
+
+.how-step-visual {
+  min-height: 330px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    radial-gradient(circle at 50% 45%, #f8f5eb, transparent 65%),
+    #e6eee5;
+}
+
+.how-step-visual::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border: 1px solid rgba(54, 105, 76, 0.2);
+  border-radius: 50%;
+}
+
+.how-step-visual::after {
+  content: "";
+  position: absolute;
+  width: 185px;
+  height: 185px;
+  border: 1px dashed rgba(54, 105, 76, 0.3);
+  border-radius: 50%;
+}
+
+.how-step-number {
+  position: absolute;
+  top: 22px;
+  left: 25px;
+  color: rgba(32, 85, 65, 0.16);
+  font-family: Georgia, serif;
+  font-size: 65px;
+  font-weight: 700;
+}
+
+.how-step-icon {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  border-radius: 50%;
+  background: #205541;
+  color: #fff;
+  box-shadow: 0 18px 45px rgba(32, 85, 65, 0.2);
+}
+
+.how-step-caption {
+  position: absolute;
+  bottom: 23px;
+  color: #47745b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+/* Step Content */
+
+.how-step-content {
+  padding: 20px 0;
+}
+
+.how-step-content h2 {
+  margin: 18px 0;
+  color: #203d30;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.how-step-content > p {
+  margin-bottom: 25px;
+  color: #778078;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.how-step-content ul {
+  padding: 0;
+  margin: 0 0 27px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  list-style: none;
+}
+
+.how-step-content li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #425c4c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.how-step-content li svg {
+  flex-shrink: 0;
+  color: #548567;
+}
+
+.how-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #205541;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: gap 0.3s ease;
+}
+
+.how-text-link:hover {
+  gap: 15px;
+}
+
+/* =========================================
+   TRAVEL TOOLS SECTION
+========================================= */
+
+.how-tools {
+  padding: 95px 9%;
+  background: #edf1e9;
+}
+
+.how-tools-heading {
+  max-width: 650px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.how-tools-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.how-tool-card {
+  min-height: 205px;
+  padding: 28px 22px;
+  background: #fff;
+  border: 1px solid #e5e9e1;
+  border-radius: 7px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.how-tool-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(32, 61, 48, 0.08);
+}
+
+.how-tool-icon {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #e8f0e8;
+  color: #205541;
+}
+
+.how-tool-card h3 {
+  margin-bottom: 10px;
+  color: #294b39;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.how-tool-card p {
+  color: #7b857c;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   FINAL CTA
+========================================= */
+
+.how-final-cta {
+  margin: 95px auto;
+  max-width: 100%;
+  padding: 75px 30px;
+  text-align: center;
+  background: #faf8f4;
+  border-radius: 9px;
+  color: #fff;
+}
+
+.how-final-cta > span {
+  color: #1f221f;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.how-final-cta h2 {
+    color: #1f221f;
+  max-width: 90%;
+  margin: 20px auto;
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 6vw, 45px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.how-final-cta p {
+  max-width: 550px;
+  margin: 0 auto 30px;
+  color: #212321;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.how-final{
+    display: inline-flex;
+  align-items: center;
+    gap:12px;
+}
+
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .how-hero {
+    padding-left: 6%;
+    padding-right: 6%;
+    gap: 30px;
+  }
+
+  .how-hero-decoration {
+    width: 270px;
+    height: 270px;
+  }
+
+  .how-hero-circle {
+    width: 190px;
+    height: 190px;
+  }
+
+  .how-tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .how-step-card {
+    gap: 45px;
+  }
+}
+
+@media (max-width: 700px) {
+  .how-hero {
+    min-height: auto;
+    padding: 125px 7% 75px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .how-hero h1 {
+    font-size: 45px;
+  }
+
+  .how-hero-content > p {
+    font-size: 14px;
+  }
+
+  .how-hero-decoration {
+    width: 220px;
+    height: 220px;
+    align-self: center;
+    margin-top: 20px;
+  }
+
+  .how-hero-circle {
+    width: 155px;
+    height: 155px;
+  }
+
+  .how-hero-circle svg {
+    width: 75px;
+  }
+
+  .how-intro {
+    padding-top: 75px;
+  }
+
+  .how-steps {
+    padding: 15px 7% 75px;
+    gap: 45px;
+  }
+
+  .how-step-card {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .how-step-card.reverse .how-step-visual,
+  .how-step-card.reverse .how-step-content {
+    order: initial;
+  }
+
+  .how-step-visual {
+    min-height: 270px;
+  }
+
+  .how-step-icon {
+    width: 115px;
+    height: 115px;
+  }
+
+  .how-step-icon svg {
+    width: 60px;
+  }
+
+  .how-tools {
+    padding: 75px 7%;
+  }
+
+  .how-tools-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .how-tool-card {
+    min-height: auto;
+  }
+
+  .how-final-cta {
+    margin: 65px 7%;
+    padding: 55px 22px;
+  }
+}
+
+@media (max-width: 400px) {
+  .how-hero h1 {
+    font-size: 37px;
+  }
+
+  .how-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .how-primary-btn,
+  .how-secondary-btn {
+    width: 100%;
+  }
+
+  .how-intro h2,
+  .how-tools-heading h2 {
+    font-size: 30px;
+  }
+}
+
+/* =========================================
+   STEP PHOTOGRAPHS
+========================================= */
+
+.how-step-visual {
+  min-height: 350px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #e6eee5;
+}
+
+.how-step-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.how-step-visual:hover .how-step-image {
+  transform: scale(1.06);
+}
+
+.how-step-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12),
+    transparent 35%,
+    rgba(0, 0, 0, 0.55)
+  );
+}
+
+.how-step-number {
+  z-index: 2;
+  color: #fff;
+  font-family: Georgia, serif;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.how-step-caption {
+  z-index: 2;
+  color: #fff;
+}

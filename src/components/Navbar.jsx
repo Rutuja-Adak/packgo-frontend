@@ -6,6 +6,8 @@ import {
   ChevronDown,
   Settings,
   LogOut,
+  Menu,
+  X,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import "./Navbar.css";
@@ -16,6 +18,10 @@ const Navbar = ({ variant = "default" }) => {
 
   const dropdownRef = useRef(null);
   const { user, isAuthenticated, logout } = useAuth();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+const userInitial =
+  user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -48,9 +54,10 @@ const Navbar = ({ variant = "default" }) => {
     };
   }, []);
 
-  useEffect(() => {
-    setDropdownOpen(false);
-  }, [location.pathname]);
+ useEffect(() => {
+  setDropdownOpen(false);
+  setMobileMenuOpen(false);
+}, [location.pathname]);
 
   const handleLogout = () => {
     setDropdownOpen(false);
@@ -74,7 +81,7 @@ const Navbar = ({ variant = "default" }) => {
       </Link>
 
       {/* NAVIGATION */}
-      <div className="nav-links">
+     <div className={`nav-links ${mobileMenuOpen ? "nav-links-open" : ""}`}>
         <Link to="/explore">EXPLORE</Link>
 
         {isAuthenticated ? (
@@ -92,23 +99,18 @@ const Navbar = ({ variant = "default" }) => {
         {isAuthenticated ? (
           <div className="profile-dropdown-wrapper" ref={dropdownRef}>
             <button
-              type="button"
-              className={`profile-trigger ${
-                dropdownOpen ? "profile-trigger-active" : ""
-              }`}
-              onClick={() => setDropdownOpen((prev) => !prev)}
-              aria-expanded={dropdownOpen}
-              aria-haspopup="true"
-            >
-              <UserRound size={17} />
-
-              <span>{user?.name || "My Account"}</span>
-
-              <ChevronDown
-                size={15}
-                className={dropdownOpen ? "chevron-rotated" : ""}
-              />
-            </button>
+  type="button"
+  className={`profile-trigger ${
+    dropdownOpen ? "profile-trigger-active" : ""
+  }`}
+  onClick={() => setDropdownOpen((prev) => !prev)}
+  aria-expanded={dropdownOpen}
+  aria-haspopup="true"
+>
+  <span className="profile-avatar">
+    {userInitial}
+  </span>
+</button>
 
             {dropdownOpen && (
               <div className="profile-dropdown">
@@ -147,7 +149,17 @@ const Navbar = ({ variant = "default" }) => {
             </Link>
           </div>
         )}
+      
       </div>
+    <button
+  type="button"
+  className="mobile-menu-toggle"
+  onClick={() => setMobileMenuOpen((prev) => !prev)}
+  aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+  aria-expanded={mobileMenuOpen}
+>
+  {mobileMenuOpen ? <X size={25} /> : <Menu size={25} />}
+</button>
     </nav>
   );
 };

@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState,useEffect } from "react";
+import { useNavigate , useSearchParams } from "react-router-dom";
 import {
   Plane,
   Search,
@@ -12,6 +12,16 @@ import "./Flights.css";
 
 const Flights = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+
+useEffect(() => {
+  setFormData((prev) => ({
+    ...prev,
+    destination: searchParams.get("destination") || "",
+    departureDate: searchParams.get("departureDate") || "",
+    passengers: Number(searchParams.get("passengers")) || 1,
+  }));
+}, [searchParams]);
 
   const [formData, setFormData] = useState({
     source: "",

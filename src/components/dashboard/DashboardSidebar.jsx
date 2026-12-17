@@ -19,13 +19,13 @@ import {
 } from "lucide-react";
 import "./DashboardLayout.css";
 
-const DashboardSidebar = () => {
+const DashboardSidebar = ({ onNavigate }) => {
   const { user, logout } = useAuth();
 
   const mainLinks = [
     { name: "Overview", path: "/dashboard", icon: LayoutDashboard },
     { name: "My Journey", path: "/my-trips", icon: Map },
-    { name: "My Bookings", path: "/my-bookings", icon: CalendarCheck },
+    { name: "My Hotel Bookings", path: "/my-bookings", icon: CalendarCheck },
     {
       name: "My Flight Bookings",
       path: "/my-flight-bookings",
@@ -50,7 +50,11 @@ const DashboardSidebar = () => {
         </span>
         <span>PackGo</span>
       </NavLink>
-<Link to="/explore" className="sidebar-explore-link">
+<Link
+  to="/explore"
+  className="sidebar-explore-link"
+  onClick={onNavigate}
+>
   <Compass size={18} />
   <span>Explore Destinations</span>
   <ArrowUpRight size={16} />
@@ -59,6 +63,7 @@ const DashboardSidebar = () => {
         <p className="dashboard-sidebar-heading">MENU</p>
 
         {mainLinks.map((link) => {
+         
           const Icon = link.icon;
 
           return (
@@ -66,6 +71,7 @@ const DashboardSidebar = () => {
               key={link.name}
               to={link.path}
               end={link.path === "/dashboard"}
+               onClick={onNavigate}
               className={({ isActive }) =>
                 `dashboard-sidebar-link ${isActive ? "active" : ""}`
               }
@@ -88,6 +94,7 @@ const DashboardSidebar = () => {
               key={link.name}
               to={link.path}
               end={false}
+              onClick={onNavigate}
               className={({ isActive }) =>
                 `dashboard-sidebar-link ${
                   isActive && link.path !== "/my-trips" ? "active" : ""

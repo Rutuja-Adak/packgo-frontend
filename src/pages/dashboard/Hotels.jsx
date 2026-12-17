@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import api from "../../services/api";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   Search,
   MapPin,
@@ -31,6 +31,7 @@ const getHotelImage = (hotel) => {
 };
 
 const Hotels = () => {
+  const [searchParams] = useSearchParams();
   const [hotels, setHotels] = useState([]);
   const [destinations, setDestinations] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -91,8 +92,41 @@ const Hotels = () => {
   };
 
   useEffect(() => {
-    fetchDestinations();
-  }, []);
+  const initializeHotels = async () => {
+    try {
+      const response = await api.get("/destinations", {
+        params: { limit: 100 },
+      });
+
+      const data = response.data;
+
+      const loadedDestinations = Array.isArray(data)
+        ? data
+        : data.destinations || data.data || [];
+
+      setDestinations(loadedDestinations);
+
+      const passedSlug = searchParams.get("destination");
+
+      if (passedSlug) {
+        const selected = loadedDestinations.find(
+          (item) => item.slug === passedSlug
+        );
+
+        if (selected) {
+          setDestination(selected.slug);
+          setSelectedDestinationName(selected.name);
+          await fetchHotels(selected.slug);
+        }
+      }
+    } catch (err) {
+      console.error("Unable to initialize hotels:", err);
+      setError("Unable to load destinations.");
+    }
+  };
+
+  initializeHotels();
+}, []);
 
   const handleSearch = (e) => {
     e.preventDefault();

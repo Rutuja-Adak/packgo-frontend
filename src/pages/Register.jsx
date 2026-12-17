@@ -49,11 +49,11 @@ function Register() {
     try {
       setLoading(true);
 
-    const response = await api.post("/auth/register", {
-        name: formData.name.trim(),
-        email: formData.email.trim(),
-        password: formData.password,
-      });
+      const response = await api.post("/auth/register", {
+  name: formData.name.trim(),
+  email: formData.email.trim(),
+  password: formData.password,
+});
 
       setSuccess(
         response.data.message ||
@@ -250,15 +250,15 @@ function Register() {
 
             </form>
 
-           <p className="auth-switch">
-  Already have an account?{" "}
-  <Link
-    to="/login"
-    state={{ from: location.state?.from || null }}
-  >
-    Login
-  </Link>
-</p>
+            <p className="auth-switch">
+              Already have an account?{" "}
+             <Link
+  to="/login"
+  state={{ from: location.state?.from || null }}
+>
+  Login
+</Link>
+            </p>
 
           </div>
         </div>

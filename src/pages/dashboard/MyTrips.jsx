@@ -14,6 +14,9 @@ import {
   Plane,
   Pencil,
   Compass,
+  Hotel,
+CloudSun,
+ArrowRight,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import "./MyTrips.css";
@@ -309,6 +312,27 @@ function MyTrips() {
               {filteredTrips.map((trip) => {
                 const destination = trip.destination;
                 const status = getTripStatus(trip);
+                const hotelSearchUrl = destination?.slug
+  ? `/hotels?destination=${encodeURIComponent(destination.slug)}`
+  : "/hotels";
+
+const flightParams = new URLSearchParams();
+
+flightParams.set(
+  "destination",
+  destination?.city || destination?.name || ""
+);
+
+if (trip.startDate) {
+  flightParams.set(
+    "departureDate",
+    new Date(trip.startDate).toISOString().slice(0, 10)
+  );
+}
+
+flightParams.set("passengers", String(trip.travelers || 1));
+
+const flightSearchUrl = `/flights?${flightParams.toString()}`;
 
                 return (
                   <article className="my-trip-card" key={trip._id}>
@@ -380,7 +404,31 @@ function MyTrips() {
                           {trip.notes}
                         </p>
                       )}
+{/* COMPLETE YOUR JOURNEY */}
+<div className="complete-journey-section">
+  <h3>Complete Your Journey</h3>
+  <p>Make the rest of your travel arrangements.</p>
 
+  <div className="journey-booking-actions">
+    <Link to={hotelSearchUrl} className="journey-booking-link">
+      <Hotel size={18} />
+      <span>Find Hotels</span>
+      <ArrowRight size={16} />
+    </Link>
+
+    <Link to={flightSearchUrl} className="journey-booking-link">
+      <Plane size={18} />
+      <span>Search Flights</span>
+      <ArrowRight size={16} />
+    </Link>
+
+    <Link to="/weather" className="journey-booking-link">
+      <CloudSun size={18} />
+      <span>Check Weather</span>
+      <ArrowRight size={16} />
+    </Link>
+  </div>
+</div>
                       {/* TRIP ACTIONS */}
                       <div className="my-trip-actions">
                         {destination?.slug && (

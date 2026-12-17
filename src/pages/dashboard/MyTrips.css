@@ -619,3 +619,65 @@
     flex-direction: column;
   }
 }
+/* COMPLETE YOUR JOURNEY */
+
+.complete-journey-section {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e8ece8;
+}
+
+.complete-journey-section h3 {
+  margin: 0;
+  color: #174c3c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.complete-journey-section > p {
+  margin: 5px 0 12px;
+  color: #777;
+  font-size: 12px;
+}
+
+.journey-booking-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.journey-booking-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 11px 10px;
+  border: 1px solid #e2ebe5;
+  border-radius: 9px;
+  background: #f5f8f5;
+  color: #174c3c;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.journey-booking-link:hover {
+  background: #174c3c;
+  color: #fff;
+  border-color: #174c3c;
+}
+
+.journey-booking-link svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .journey-booking-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-booking-link {
+    min-height: 42px;
+  }
+}

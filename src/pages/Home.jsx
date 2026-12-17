@@ -50,7 +50,7 @@ const steps = [
 
 
 const heroImages = [
-  "https://plus.unsplash.com/premium_photo-1661964079694-ccfaf7dc8028?auto=format&fit=crop&fm=jpg&q=90&w=2000",
+  "https://images.unsplash.com/photo-1759387759149-2109e4fa3198?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
   "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=2000&q=90",
   "https://images.openai.com/static-rsc-4/Sq5n03-27T-1jMHd332JXDhy3pFt-lm1tayCvnMXS8ZQltmXQLNoCO7HIq_LTUIoA3jyX9WL-FvhqDdS5GBFvh4cbTu9CdTQKw2JyppRDwP_FWtxJT9NTbcsWeOTXE2lIY2HJllW_rukze2E77mzEupsfNyn322KNo8scYdMso3T4YwP_Jbf4OF51r_kJWsz?purpose=fullsize",
   "https://images.openai.com/static-rsc-4/u6ZKDhKA0F4NB5y-bwCHU2shgKCppM9xPnaZKN8tn3nJbmvT0NSepes6e4AwqdfrzgJW8Yr0ZtVCno6bkrOsgv-P57OgmKKK6UtmPuwF860f_SghPiOAQtfp6cNtwHJpBJoIIjZx9huPBFgqgXJ50Cb64fDSKNIo42y5bLrAhrk4awt7-gob1mCUvna6OXVc?purpose=fullsize",
